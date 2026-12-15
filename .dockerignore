@@ -1,0 +1,24 @@
+# Never copy secrets into the image - the API key is passed in at "docker run" time
+.env
+
+# Local databases are created fresh inside the container
+data/*.db
+
+# Python cache and virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Git, editor and OS files
+.git/
+.gitignore
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Docker files themselves are not needed inside the image
+Dockerfile
+.dockerignore

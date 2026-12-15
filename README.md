@@ -49,6 +49,25 @@ Run the app:
 streamlit run app.py
 ```
 
+## Run with Docker
+
+1. Copy `.env.example` to `.env` and replace `your_openai_api_key_here` with your OpenAI API key.
+2. Build the image (run from the project folder):
+
+```bash
+docker build -t finguard-ai .
+```
+
+3. Run the container:
+
+```bash
+docker run -p 8501:8501 --env-file .env finguard-ai
+```
+
+4. Open http://localhost:8501 in your browser. Press `Ctrl+C` in the terminal to stop.
+
+The `.env` file is listed in `.dockerignore`, so the API key is never copied into the image. It is only passed to the container when it starts.
+
 If `OPENAI_API_KEY` is not configured, the app still runs with a local rule-based analysis fallback and keyword-based embeddings. This is useful for demos, but real LLM output requires an API key.
 
 ## Project Structure
@@ -58,6 +77,8 @@ fin_guard_ai/
   app.py
   config.py
   requirements.txt
+  Dockerfile
+  .dockerignore
   README.md
   data/
     policies/

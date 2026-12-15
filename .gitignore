@@ -2,7 +2,7 @@
 .env
 
 # Database - user data stays local
-data/compliance.db
+data/*.db
 
 # Python cache
 __pycache__/
